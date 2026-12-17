@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="pranav-net-6.svg" alt="Pranav" />
+<img src="hero.svg" alt="hey, i'm Pranav Somalraju" />
 
 I'm a computer science and neuroscience student at UNC. I work on machine learning research and backend development, and I love doing hackathons. In my free time I like building my own intelligence models from scratch.
 
