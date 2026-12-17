@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="112" viewBox="0 0 760 112">
+<style>
+.title { font: 700 44px ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, Sans-Serif; letter-spacing: -0.8px; fill: #1F2328; }
+.line { font: 400 16px ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, Sans-Serif; fill: #656D76; }
+</style>
+<text class="title" x="380.0" y="56" text-anchor="middle">hey, i'm pranav</text>
+<text class="line" x="380.0" y="92" text-anchor="middle" xml:space="preserve">cs + neuroscience @ unc<tspan fill="#D0D7DE">  /  </tspan>ml research<tspan fill="#D0D7DE">  /  </tspan>backend</text>
+</svg>
