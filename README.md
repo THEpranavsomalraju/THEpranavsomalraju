@@ -14,4 +14,6 @@ I'm a computer science and neuroscience student at UNC. I work on machine learni
 <a href="https://github.com/google"><img src="contrib-google.svg" alt="Google" width="248" /></a>
 <a href="https://github.com/DataDog"><img src="contrib-datadog.svg" alt="Datadog" width="248" /></a>
 
+<sub><a href="https://github.com/search?q=author%3ATHEpranavsomalraju+is%3Apr+is%3Amerged+-user%3ATHEpranavsomalraju&type=pullrequests">and more…</a></sub>
+
 </div>
