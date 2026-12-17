@@ -5,7 +5,7 @@
   <img src="hero-light.svg" alt="hey, i'm pranav" />
 </picture>
 
-I'm a computer science and neuroscience student at UNC. I work on machine learning research and backend development, and I love doing hackathons. In my free time I like building my own intelligence models from scratch.
+I'm a computer science and neuroscience student at UNC. I work on machine learning research and backend development, and I love doing hackathons. In my free time I like building my own intelligence models from scratch and contributing to open-source projects.
 
 <br />
 
