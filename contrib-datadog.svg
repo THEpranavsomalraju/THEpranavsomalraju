@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="248" height="114" viewBox="0 0 248 114">
 <style>
-.name { font: 700 20px 'Segoe UI', Ubuntu, Sans-Serif; fill: #F0F6FC; }
+.name { font: 700 20.0px 'Segoe UI', Ubuntu, Sans-Serif; fill: #F0F6FC; }
 .handle { font: 400 13px 'Segoe UI', Ubuntu, Sans-Serif; fill: #8B949E; }
 .meta { font: 600 13px 'Segoe UI', Ubuntu, Sans-Serif; fill: #C3D1D9; }
 .pill { font: 600 12px 'Segoe UI', Ubuntu, Sans-Serif; fill: #F0F6FC; }

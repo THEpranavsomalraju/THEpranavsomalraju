@@ -9,9 +9,10 @@ import urllib.request
 
 TOKEN = os.environ["GITHUB_TOKEN"]
 
-# (org login, name shown, a merged pull request of mine in one of its repos as owner/repo#number).
+# (org login, name shown, a merged pull request of mine as owner/repo#number). For AWS the PR is in
+# aws-powertools, AWS's own Powertools org; the card shows the main @aws org (human's call, 2026-12-17).
 ORGS = [
-    ("apache", "Apache", "apache/airflow#77989"),
+    ("aws", "Amazon Web Services", "aws-powertools/powertools-lambda-python#8947"),
     ("google", "Google", "google/go-cloud#3854"),
     ("DataDog", "Datadog", "DataDog/datadog-agent#61776"),
 ]
@@ -44,9 +45,10 @@ def sticker(login: str, shown: str, pr: str) -> str:
     mime = "image/png" if img[:4] == b"\x89PNG" else "image/jpeg"
     avatar = f"data:{mime};base64,{base64.b64encode(img).decode()}"
     followers = short(org["followers"])
+    size = min(20.0, round(156 / (0.54 * len(shown)), 1))  # long names shrink to fit beside the avatar
     return f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
 <style>
-.name {{ font: 700 20px 'Segoe UI', Ubuntu, Sans-Serif; fill: #F0F6FC; }}
+.name {{ font: 700 {size}px 'Segoe UI', Ubuntu, Sans-Serif; fill: #F0F6FC; }}
 .handle {{ font: 400 13px 'Segoe UI', Ubuntu, Sans-Serif; fill: #8B949E; }}
 .meta {{ font: 600 13px 'Segoe UI', Ubuntu, Sans-Serif; fill: #C3D1D9; }}
 .pill {{ font: 600 12px 'Segoe UI', Ubuntu, Sans-Serif; fill: #F0F6FC; }}

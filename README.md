@@ -10,7 +10,7 @@ Hi, I'm Pranav! I'm a computer science and neuroscience student at UNC. I work o
 
 <h3>Contributed to</h3>
 
-<a href="https://github.com/apache"><img src="contrib-apache.svg" alt="Apache" width="248" /></a>
+<a href="https://github.com/aws"><img src="contrib-aws.svg" alt="Amazon Web Services" width="248" /></a>
 <a href="https://github.com/google"><img src="contrib-google.svg" alt="Google" width="248" /></a>
 <a href="https://github.com/DataDog"><img src="contrib-datadog.svg" alt="Datadog" width="248" /></a>
 
