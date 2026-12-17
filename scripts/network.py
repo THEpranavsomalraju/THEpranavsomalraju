@@ -13,7 +13,8 @@ WORD = "PRANAV"
 W, H, S = 760, 190, 15          # card size, grid spacing
 COLS, ROWS = 5 * len(WORD) + 2 * (len(WORD) - 1), 7
 WAVE, DUR = 2.2, 5.0            # seconds for the wave to cross, seconds per cycle
-ox, oy = (W - (COLS - 1) * S) / 2, (H - (ROWS - 1) * S) / 2
+HELLO, HELLO_GAP = "hey, i'm", 24  # the greeting over the P, and how far its baseline sits above the top row
+ox, oy = (W - (COLS - 1) * S) / 2, (H - (ROWS - 1) * S) / 2 + HELLO_GAP / 2  # name and greeting centred as one block
 
 lit, letter_of = set(), {}
 for li, ch in enumerate(WORD):
@@ -32,7 +33,8 @@ r0, r1 = -int(oy // S), int((H - oy) // S)
 for c in range(c0, c1 + 1):
     for r in range(r0, r1 + 1):
         x, y = pos(c, r)
-        if 10 < x < W - 10 and 10 < y < H - 10 and (c, r) not in lit:
+        clear = x < ox + 80 and oy - HELLO_GAP - 16 < y < oy - 6  # keep the grid out from under the greeting
+        if 10 < x < W - 10 and 10 < y < H - 10 and (c, r) not in lit and not clear:
             bg.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="1.1"/>')
 
 # edges: neighbors inside a letter, and a few links from each letter to the next (like layers)
@@ -70,8 +72,9 @@ last = len(WORD) - 1
 # the outermost node of every row, so the start and end nodes get one link per row (7 each)
 first_col = [min((p for p in lit if letter_of[p] == 0 and p[1] == r), key=lambda p: p[0]) for r in range(ROWS)]
 last_col = [max((p for p in lit if letter_of[p] == last and p[1] == r), key=lambda p: p[0]) for r in range(ROWS)]
-IN = (ox - 50, H / 2)
-OUT = (ox + (COLS - 1) * S + 50, H / 2)
+MID = oy + (ROWS - 1) * S / 2  # the name's middle row
+IN = (ox - 50, MID)
+OUT = (ox + (COLS - 1) * S + 50, MID)
 for p in first_col:
     x, y = pos(*p)
     links.append(f'<line x1="{IN[0]:.1f}" y1="{IN[1]:.1f}" x2="{x:.1f}" y2="{y:.1f}"/>')
@@ -100,12 +103,14 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewB
 .io {{ fill: #0D1117; stroke: #79C0FF; stroke-width: 2.2; }}
 .core {{ fill: #79C0FF; }}
 .nodes circle {{ fill: #0D1117; stroke: #58A6FF; stroke-width: 1.4; }}
+.hello {{ font: 600 16px 'Segoe UI', Ubuntu, "Helvetica Neue", Sans-Serif; fill: #8B949E; letter-spacing: 0.3px; }}
 </style>
 <rect x="0.5" y="0.5" rx="10" width="{W - 1}" height="{H - 1}" fill="#0D1117" stroke="#30363D"/>
 <g class="bg">{"".join(bg)}</g>
 <g class="links">{"".join(links)}</g>
 <g class="edges">{"".join(edges)}</g>
 <g class="nodes">{"".join(nodes)}</g>
+<text class="hello" x="{ox - 3.6:.1f}" y="{oy - HELLO_GAP:.1f}">{HELLO}</text>
 <circle class="io" cx="{IN[0]:.1f}" cy="{IN[1]:.1f}" r="8"/>
 <circle class="io" cx="{OUT[0]:.1f}" cy="{OUT[1]:.1f}" r="8"/>
 </svg>
